@@ -1,0 +1,105 @@
+.landing-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 1000;
+  text-align: center;
+  background: white; /* Fallback for video */
+}
+
+.landing-bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.15; /* Subtly tinted background */
+}
+
+.floating-circle {
+  position: absolute;
+  background: rgba(76, 175, 107, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.c1 { width: 200px; height: 200px; top: -30px; left: -30px; animation: float 20s infinite alternate; }
+.c2 { width: 140px; height: 140px; bottom: 10%; right: -30px; animation: float 15s infinite alternate-reverse; }
+.c3 { width: 100px; height: 100px; top: 20%; right: 10%; animation: float 25s infinite alternate; }
+
+@keyframes float {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(100px, 50px) rotate(360deg); }
+}
+
+.landing-content {
+  position: relative;
+  z-index: 10;
+  padding: 2rem;
+  animation: fadeIn 1.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.landing-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--dark-blue);
+  margin-bottom: 1rem;
+  text-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  letter-spacing: -1px;
+}
+
+.landing-subtitle {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+}
+
+.start-btn {
+  background: white;
+  color: var(--blue);
+  border: 4px solid var(--blue);
+  padding: 1.25rem 3rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(74, 144, 226, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.start-btn:hover {
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 20px 40px rgba(74, 144, 226, 0.4);
+  background: var(--blue);
+  color: white;
+  backdrop-filter: blur(8px);
+}
+
+.start-btn:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  .landing-title { font-size: 2.5rem; }
+  .landing-subtitle { font-size: 1.1rem; }
+}
